@@ -24,13 +24,13 @@ const SITE = {
     "I design analog and mixed-signal circuits together with the devices they are built on, so AI hardware can do more with less energy.",
 
   /* Contact links. Phone number is intentionally left off the public site. */
-  email: "andreamu@hawaii.edu",          // TODO: swap for your Stanford address if you prefer
+  email: "andreamu@stanford.edu",          // TODO: swap for your Stanford address if you prefer
   links: [
-    { label: "GitHub",           url: "https://github.com/andreamurillomtz" },
     { label: "LinkedIn",         url: "https://www.linkedin.com/in/amuma/" },
+    { label: "GitHub",           url: "https://github.com/andreamurillomtz" },
     { label: "Stanford profile", url: "https://profiles.stanford.edu/andrea-murillo-martinez" },
   ],
-  contactLine: "Open to research collaborations, internships and good conversations about circuits.",
+  contactLine: "Open to research collaborations, internships and good conversations.",
   resumeFile: "",                         // e.g. "assets/Andrea_Murillo_CV.pdf" — adds a "Download CV" link
 
   /* ---- Top of the page --------------------------------------------------- */
@@ -41,7 +41,7 @@ const SITE = {
      "title" is the large line, "label" the small line under it. */
   stats: [
     { title: "Stanford University",        label: "PhD student, Electrical Engineering" },
-    { title: "Stanford Graduate Fellow",   label: "2026 – 2029" },
+    { title: "Stanford Graduate Fellow",   label: "Sequoia Capital Fellow, 2026 – 2029" },
     { title: "Analog, mixed-signal and RF IC design", label: "Research interests" },
     { title: "Next Gen Circuit Designer",  label: "IEEE SSCS, ISSCC 2026" },
   ],
@@ -233,7 +233,7 @@ const SITE = {
   outside: [
     { label: "Running",   value: "Eight half marathons and one full marathon so far." },
     { label: "Dance",     value: "Fourteen years of ballet and three of competitive jazz." },
-    { label: "Languages", value: "Spanish (native), English, French and Italian." },
+    { label: "Languages", value: "Spanish (native), English, French (intermediate)." },
     { label: "Party trick", value: "I can name every country in the world." },
   ],
 
