@@ -49,7 +49,7 @@ const SITE = {
   /* ---- About ----------------------------------------------------------- */
   /* Photo: put an image in the assets folder and write its path here,
      e.g. "assets/andrea.jpg". While empty, your initials are shown instead. */
-  photo: "",
+  photo: "assets/portrait.jpg",
   photoAlt: "Portrait of Andrea Murillo Martínez",
 
   about: [
