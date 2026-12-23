@@ -21,7 +21,7 @@ const SITE = {
   pageTitle: "Andrea Murillo Martínez, electrical engineer",
   role: "PhD student in Electrical Engineering at Stanford, Stanford Graduate Fellow",
   headline:
-    "I design analog and mixed-signal circuits together with the devices they are built on, so AI hardware can do more with less energy.",
+    "I work on analog and mixed-signal circuits, co-designed with devices and systems, for more energy-efficient AI hardware.",
 
   /* Contact links. Phone number is intentionally left off the public site. */
   email: "andreamu@stanford.edu",          // TODO: swap for your Stanford address if you prefer
@@ -54,7 +54,7 @@ const SITE = {
 
   about: [
     "I'm a first-year PhD student in Electrical Engineering at Stanford, supported by a Stanford Graduate Fellowship. My work sits in analog, mixed-signal and RF integrated circuit design, with a focus on designing circuits and devices together to build energy-efficient AI hardware.",
-    "I'm originally from Mexico and earned my bachelor's at the University of Hawaiʻi at Mānoa. I started in mechanical engineering, moved through computer engineering, and settled in electrophysics because I wanted to understand what was happening at the transistor level. Along the way I taped out a memory array in TSMC 180 nm, co-directed a student venture fund, and spent a lot of hours in the FabLab.",
+    "I'm originally from Mexico and earned my bachelor's at the University of Hawaiʻi at Mānoa. I started in mechanical engineering, moved through computer engineering, and settled in electrophysics because I wanted to understand what was happening at the transistor level. Along the way I taped out a memory array in TSMC 180 nm, co-directed a student venture fund, and spent a lot of hours with college clubs and FabLab.",
   ],
 
   facts: [
@@ -88,21 +88,11 @@ const SITE = {
       place: "Stanford University",
       text: "Stanford Graduate Fellow. Research in analog and mixed-signal circuits for energy-efficient computing.",
     },
-    /* Your LinkedIn mentions a summer at Apple (machine learning and
-       AI-driven design automation for on-chip passive components).
-       Fill in the dates and remove the two comment markers to show it.
-    {
-      dates: "Summer 20XX",
-      title: "Intern",
-      place: "Apple",
-      text: "Machine learning and AI-driven design automation for on-chip passive components.",
-    },
-    */
     {
       dates: "Jun – Nov 2025",
       title: "Undergraduate research intern, Nanoelectronics Lab",
       place: "Stanford University, with Prof. H.-S. Philip Wong and Prof. Boris Murmann",
-      text: "Designed and verified readout and peripheral circuitry for an oxide-semiconductor 2T gain-cell image-buffer memory, in collaboration with Meta. Built an automated padring layout flow with mflowgen for a chip with more than 200 I/O pads.",
+      text: "Designed and verified readout and peripheral circuitry for an oxide-semiconductor 2T gain-cell image-buffer memory, in collaboration with industry partner. Designed sense amplifier and aided the design of an automated padring layout flow with mflowgen for a chip with more than 200 I/O pads.",
     },
     {
       dates: "Jul – Aug 2024",
@@ -182,11 +172,11 @@ const SITE = {
       title: "Oxide-semiconductor gain-cell image-buffer memory",
       date: "2025",
       tools: "Stanford and Meta, TSMC 40 nm",
-      text: "Readout and peripheral circuitry for an oxide-semiconductor 2T gain-cell image-buffer memory, designed and verified at Stanford in collaboration with Meta. I also built an automated padring layout flow with mflowgen for a chip with more than 200 I/O pads.",
+      text: "Readout and peripheral circuitry for an oxide-semiconductor 2T gain-cell image-buffer memory, designed and verified at Stanford in collaboration with industry partner. I also built an automated padring layout flow with mflowgen for a chip with more than 200 I/O pads.",
       chip: "",
       setup: "",
       poster: "",
-      article: "https://nw-ai-hub.org/node/233",
+      article: "https://nw-si-hub.org/news/bridging-institutions-through-semiconductor-research",
       image: "",
       url: "",
     },
@@ -224,7 +214,7 @@ const SITE = {
       setup: "",
       poster: "",
       article: "",
-      image: "",                         // put the "thermal" picture here, e.g. "assets/thermal.jpg"
+      image: "assets/P_thermal.pdf",
       url: "",
     },
     {
@@ -241,7 +231,7 @@ const SITE = {
       date: "Honolulu Tech Week 2024",
       tools: "Arduino Nano, accelerometer, Bluetooth",
       text: "A hardware and app system that detects when a parked moped is being moved and alerts the owner's phone. Won Best Hardware-Related Project and the People's Choice Award, $2,000 in total.",
-      url: "",
+      url: "https://www.hawaii.edu/news/2024/12/17/pace-leaders-2024-honolulu-tech-week-hackathon/",
     },
     {
       title: "TinyML keyword spotting",
@@ -298,7 +288,17 @@ const SITE = {
     {
       title: "Bridging Institutions Through Semiconductor Research",
       source: "California-Pacific-Northwest AI Hardware Hub, November 2025",
-      url: "https://nw-ai-hub.org/node/233",
+      url: "https://nw-si-hub.org/news/bridging-institutions-through-semiconductor-research",
+    },
+   {
+      title: "PACE leaders earn top awards at 2024 Honolulu Tech Week Hackathon",
+      source: "University of Hawaiʻi News, December 2024",
+      url: "https://www.hawaii.edu/news/2024/12/17/pace-leaders-2024-honolulu-tech-week-hackathon/",
+    },
+    {
+      title: "Learn about 3D printers, laser cutters, more through new FabLab tutorials",
+      source: "University of Hawaiʻi News January 2024",
+      url: "https://www.hawaii.edu/news/2024/01/04/engineering-fablab-tutorials/",
     },
   ],
 
