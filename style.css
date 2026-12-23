@@ -140,7 +140,10 @@ main { max-width: var(--page); margin: 0 auto; padding: 0 var(--gap); }
 .cards li:nth-child(3n+2) .pic span { color: var(--on-band); }
 .cards h3 { font-size: 1.55rem; margin: 1.1rem 0 0.25rem; }
 .cards .kind { margin-bottom: 0.6rem; }
-.cards p:last-child { color: var(--muted); font-size: 0.98rem; margin: 0; }
+.cards .text { color: var(--muted); font-size: 0.98rem; margin: 0 0 1rem; }
+.cards .pic a { display: block; width: 100%; height: 100%; }
+/* Row of links at the bottom of a card: Chip photo, Test setup, Poster, Article */
+.cards .media { margin: auto 0 0; padding-top: 0.75rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
 .page-title { font-size: clamp(2.6rem, 6vw, 4.2rem); text-transform: uppercase; letter-spacing: 0.01em; margin-bottom: 2.5rem; }
 .back { margin: 3rem 0 0; }
 
@@ -173,6 +176,21 @@ main { max-width: var(--page); margin: 0 auto; padding: 0 var(--gap); }
 .gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
 .gallery-nav { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.gallery figcaption .kind, .gallery-grid figcaption .kind { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); font-weight: 500; }
+.gallery a, .gallery-grid a { display: block; overflow: hidden; }
+/* Gallery page (gallery.html): a grid instead of a strip */
+.gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+.gallery-grid figure { margin: 0; }
+.gallery-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.6s ease; }
+.gallery-grid a:hover img { transform: scale(1.03); }
+.gallery-grid figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+/* Large view of a picture */
+.zoom { border: 0; padding: 0; background: transparent; color: #F6F1EF; max-width: 94vw; max-height: 94vh; overflow: visible; }
+.zoom::backdrop { background: rgba(29, 20, 28, 0.9); }
+.zoom img { display: block; max-width: 94vw; max-height: 82vh; margin: 0 auto; }
+.zoom p { margin: 0.75rem 0 0; text-align: center; font-size: 0.9rem; }
+.zoom form { text-align: right; margin-bottom: 0.5rem; }
+.zoom button { font: inherit; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: inherit; background: transparent; border: 1px solid currentColor; padding: 0.4rem 0.8rem; cursor: pointer; }
 
 /* ---- Contact band and footer ----------------------------------------------- */
 .contact { background: var(--band); color: var(--on-band); }
@@ -202,6 +220,6 @@ main { max-width: var(--page); margin: 0 auto; padding: 0 var(--gap); }
   .timeline .when { padding-top: 0; }
 }
 @media (max-width: 36rem) {
-  .cards.grid { grid-template-columns: minmax(0, 1fr); }
+  .cards.grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
   .top nav a:nth-child(n+3) { display: none; }
 }

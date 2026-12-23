@@ -33,15 +33,34 @@
     <li><strong>${s.title}</strong><span>${s.label}</span></li>`).join(""));
 
   /* ---- Projects: the same cards on the home scroller and the all-projects page -- */
-  const cards = SITE.projects.map((p) => `
+  const isPdf = (path) => /\.pdf$/i.test(path);
+  // A picture link opens the large view on this page; a PDF or web link opens in a new tab.
+  const mediaLink = (label, path, caption) => (isPdf(path) || /^https?:/.test(path)
+    ? `<a href="${path}" target="_blank" rel="noopener">${label}</a>`
+    : `<a href="${path}" data-zoom="${path}" data-caption="${caption}">${label}</a>`);
+  const cards = SITE.projects.map((p) => {
+    const pic = p.chip || p.image;
+    const picFull = p.chip || p.poster || p.image;   // what a click on the card picture opens
+    const media = [
+      p.chip && mediaLink(p.chipLabel || "Chip photo", p.chip, `${p.title}, ${(p.chipLabel || "decap chip").toLowerCase()}`),
+      p.setup && mediaLink("Test setup", p.setup, `${p.title}, test setup`),
+      p.poster && mediaLink("Poster", p.poster, `${p.title}, poster`),
+      p.article && mediaLink("Article", p.article, ""),
+    ].filter(Boolean);
+    const img = `<img src="${pic}" alt="${p.imageAlt || p.title}" loading="lazy">`;
+    return `
     <li>
-      <div class="pic${p.image ? " has-img" : ""}">${p.image
-        ? `<img src="${p.image}" alt="${p.imageAlt || p.title}" loading="lazy">`
+      <div class="pic${pic ? " has-img" : ""}">${pic
+        ? (isPdf(picFull)
+            ? `<a href="${picFull}" target="_blank" rel="noopener">${img}</a>`
+            : `<a href="${picFull}" data-zoom="${picFull}" data-caption="${p.title}">${img}</a>`)
         : `<span>${p.title}</span>`}</div>
       <h3>${titled(p.title, p.url)}</h3>
       <p class="kind">${[p.date, p.tools].filter(Boolean).join(" / ")}</p>
-      <p>${p.text}</p>
-    </li>`).join("");
+      <p class="text">${p.text}</p>
+      ${media.length ? `<p class="media">${media.join("")}</p>` : ""}
+    </li>`;
+  }).join("");
   fill("all-projects-list", cards);
 
   // A sideways strip with Previous / Next buttons and arrow keys.
@@ -63,17 +82,47 @@
   }
   if (fill("projects-list", cards)) scroller("projects-list", "projects-prev", "projects-next", "li");
 
-  /* ---- Photo gallery (only entries that have a src) ------------------------------ */
-  if ($("photos")) {
-    const photos = (SITE.gallery || []).filter((g) => g.src);
-    if (!photos.length) $("photos").hidden = true;
-    fill("gallery", photos.map((g) => `
+  /* ---- Chip gallery: every project's chip and setup pictures, plus SITE.gallery extras.
+     SITE.galleryPlacement decides where it shows: "home" (strip on the home page)
+     or "page" (gallery.html). The Gallery menu item follows that choice. ------------- */
+  const photos = [];
+  SITE.projects.forEach((p) => {
+    if (p.chip) photos.push({ src: p.chip, caption: p.title, kind: p.chipLabel || "Decap chip" });
+    if (p.setup) photos.push({ src: p.setup, caption: p.title, kind: "Test setup" });
+  });
+  (SITE.gallery || []).filter((g) => g.src).forEach((g) => photos.push({ src: g.src, caption: g.caption || "", alt: g.alt, kind: "" }));
+  const figures = photos.map((g) => `
       <figure>
-        <img src="${g.src}" alt="${g.alt || g.caption || ""}" loading="lazy">
-        <figcaption>${g.caption || ""}</figcaption>
-      </figure>`).join(""));
-    scroller("gallery", "gallery-prev", "gallery-next", "figure");
+        <a href="${g.src}" data-zoom="${g.src}" data-caption="${[g.caption, g.kind.toLowerCase()].filter(Boolean).join(", ")}">
+          <img src="${g.src}" alt="${g.alt || [g.caption, g.kind.toLowerCase()].filter(Boolean).join(", ")}" loading="lazy"></a>
+        <figcaption>${g.kind ? `<span class="kind">${g.kind}</span>` : ""}${g.caption}</figcaption>
+      </figure>`).join("");
+  const galleryOnPage = SITE.galleryPlacement === "page";
+  document.querySelectorAll("[data-gallery-link]").forEach((a) => {
+    if (!photos.length) a.hidden = true;
+    else if (galleryOnPage) a.setAttribute("href", "gallery.html");
+  });
+  if ($("photos")) {
+    if (!photos.length || galleryOnPage) $("photos").hidden = true;
+    else { fill("gallery", figures); scroller("gallery", "gallery-prev", "gallery-next", "figure"); }
   }
+  fill("gallery-grid", figures);
+
+  /* ---- Large view: clicking any picture marked data-zoom opens it on the page ------- */
+  const zoom = document.createElement("dialog");
+  zoom.className = "zoom";
+  zoom.innerHTML = `<form method="dialog"><button aria-label="Close">Close</button></form><img alt=""><p></p>`;
+  document.body.appendChild(zoom);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-zoom]");
+    if (a && zoom.showModal) {
+      e.preventDefault();
+      zoom.querySelector("img").src = a.dataset.zoom;
+      zoom.querySelector("img").alt = a.dataset.caption || "";
+      zoom.querySelector("p").textContent = a.dataset.caption || "";
+      zoom.showModal();
+    } else if (e.target === zoom) zoom.close();   // click on the dark surround
+  });
 
   /* ---- About, experience, recognition, leadership ---------------------------------- */
   const factRows = (rows) => rows.map((f) => `<dt>${f.label}</dt><dd>${f.value}</dd>`).join("");

@@ -19,7 +19,8 @@
   - content.js  : every piece of text, link and list. Edit this for updates.
   - style.css   : colours, fonts and layout. Colours are the variables at the top.
   - main.js     : turns content.js into the page (shared by index.html and projects.html).
-  - index.html  : this file, the home page skeleton. projects.html is the all-projects page.
+  - index.html  : this file, the home page skeleton. projects.html is the all-projects page,
+                  gallery.html the chip gallery page.
   See README.md for details.
 -->
 
@@ -30,6 +31,7 @@
   <nav aria-label="Sections">
     <a href="#about">About</a>
     <a href="#projects">Work</a>
+    <a href="#photos" data-gallery-link>Gallery</a>
     <a href="#experience">Experience</a>
     <a href="#recognition">Recognition</a>
     <a href="#contact">Contact</a>
@@ -79,9 +81,9 @@
     <ul class="cards scroller" id="projects-list" tabindex="0" aria-label="Projects, scroll sideways for more"></ul>
   </section>
 
-  <!-- ============ PHOTOS (hidden until content.js lists at least one photo) ============ -->
+  <!-- ============ CHIP GALLERY (shown when galleryPlacement in content.js is "home") ============ -->
   <section class="section" id="photos">
-    <h2>Chips and photos</h2>
+    <h2>Chip gallery</h2>
     <div class="gallery" id="gallery" tabindex="0" aria-label="Photo gallery, scroll sideways"></div>
     <div class="gallery-nav">
       <button type="button" id="gallery-prev">Previous</button>

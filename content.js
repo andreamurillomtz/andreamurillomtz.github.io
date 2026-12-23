@@ -64,20 +64,20 @@ const SITE = {
     { label: "Tools",     value: "Cadence Virtuoso, Spectre, Innovus, Verilog, KLayout, LTSpice, Python, C++, MATLAB, SolidWorks" },
   ],
 
-  /* ---- Photo gallery ------------------------------------------------------
-     HOW TO ADD A PHOTO
-     1. Put the image file in the assets folder (JPG, PNG or WebP;
-        about 1600 px wide is plenty).
-     2. Write its path in "src" below, e.g. src: "assets/gain-cell-chip.jpg".
-     3. Write a caption, and "alt": one sentence describing the picture.
-     Only entries with a src are shown. The section stays hidden until
-     at least one photo is added. */
+  /* ---- Chip gallery --------------------------------------------------------
+     The gallery fills itself: every "chip" and "setup" picture you attach to a
+     project below appears in it automatically, captioned with the project name.
+
+     WHERE IT SHOWS. Write one of these two words:
+       "home"  a sideways strip on the home page, under the projects
+       "page"  its own page (gallery.html), reached from the Gallery menu item */
+  galleryPlacement: "page",
+
+  /* Extra photos that do not belong to a project (lab, conferences, ...).
+     Put the image in the assets folder, then fill in src, caption and alt.
+     Only entries with a src are shown. */
   gallery: [
-    { src: "", caption: "2T gain-cell memory array, TSMC 180 nm",       alt: "" },
-    { src: "", caption: "Chip micrograph or layout view",              alt: "" },
-    { src: "", caption: "Decimation filter on TinyTapeout",            alt: "" },
-    { src: "", caption: "Sleep Sense prototype at TreeHacks 2026",     alt: "" },
-    { src: "", caption: "In the FabLab at UH Mānoa",                   alt: "" },
+    { src: "", caption: "", alt: "" },
   ],
 
   /* ---- Experience (newest first) ---------------------------------------- */
@@ -128,23 +128,103 @@ const SITE = {
      Order matters: the first three are the ones visible on the home page,
      the rest are reached by scrolling sideways. All of them appear on the
      "All projects" page (projects.html).
-     Give a project a picture with  image: "assets/your-file.jpg"  (a 4:3
-     chip photo works well). Until then its card shows a plain tinted panel. */
+
+     PICTURES AND POSTERS. Put the file in the assets folder, named with
+     your prefixes, then write its path in the matching field:
+       chip:    "assets/CG_name.jpg"   decap chip photo (also the card picture, and in the gallery)
+       setup:   "assets/CT_name.jpg"   chip testing setup (in the gallery too)
+       poster:  "assets/P_name.pdf"    poster, PDF or image
+       article: "https://..."          a news article about the project
+       image:   "assets/file.jpg"      optional card picture for a project with no chip photo
+     A project with no chip photo and no image shows a plain coloured panel.
+     Leave a field as "" when the project does not have it; the link at the
+     bottom of the card only appears for the ones you fill in.
+     Use JPG or PNG for pictures (not HEIC straight from a phone), about
+     2000 px wide. */
   projects: [
     {
       title: "2T gain-cell dynamic memory array",
-      image: "",
       date: "2025",
       tools: "Cadence Virtuoso, TSMC 180 nm",
-      text: "A 2T gain-cell memory array with its sense-amplifier periphery, designed for low-power memory. I characterized retention, write margin and leakage in simulation, took it through layout, and submitted the GDS for tapeout.",
+      text: "A 2T gain-cell memory array with its sense-amplifier periphery, designed for low-power memory with Prof. Boris Murmann at UH Mānoa. I characterized retention, write margin and leakage in simulation, took it through layout and tapeout, and am now testing the fabricated chip.",
+      chip: "assets/CG_2TGC.jpg",
+      setup: "assets/CT_2TGC.jpg",
+      poster: "",
+      article: "",
+      image: "",
+      url: "",
+    },
+    {
+      title: "Potentiostat with a 2T gain-cell memory",
+      date: "Spring 2026",
+      tools: "Cadence Virtuoso, Spectre, TSMC 180 nm",
+      text: "A three-electrode potentiostat for electrochemistry, designed with three teammates in Prof. Boris Murmann's integrated circuits class. A voltage follower and a two-stage telescopic-cascode control amplifier, sized with a gm/ID flow, share the die with four 2T gain-cell variants that stretch retention time by up to 15 times.",
+      chip: "assets/CG_potentiostat.jpg",
+      setup: "",
+      poster: "assets/P_potentiostat.jpg",
+      article: "",
+      image: "",
+      url: "",
+    },
+    {
+      title: "AI-designed receiver front-end for optical interconnects",
+      date: "2026",
+      tools: "STMicroelectronics B55X, AI-driven passive design",
+      text: "A receiver front-end transimpedance amplifier for optical interconnects, taped out in STMicroelectronics B55X in collaboration with ST. We targeted a state-of-the-art TIA by letting AI design unconventional passive structures, co-optimized with the circuit. Presented at the Stanford SystemX Conference.",
+      chip: "",
+      setup: "",
+      poster: "assets/P_systemX.pdf",
+      article: "",
+      image: "",
+      url: "",
+    },
+    {
+      title: "Oxide-semiconductor gain-cell image-buffer memory",
+      date: "2025",
+      tools: "Stanford and Meta, TSMC 40 nm",
+      text: "Readout and peripheral circuitry for an oxide-semiconductor 2T gain-cell image-buffer memory, designed and verified at Stanford in collaboration with Meta. I also built an automated padring layout flow with mflowgen for a chip with more than 200 I/O pads.",
+      chip: "",
+      setup: "",
+      poster: "",
+      article: "https://nw-ai-hub.org/node/233",
+      image: "",
       url: "",
     },
     {
       title: "Decimation filter ASIC",
-      image: "",
       date: "2024",
       tools: "Verilog, TinyTapeout",
       text: "A 16-bit decimation filter for incremental and free-running delta-sigma ADCs, verified with my own testbenches and submitted for fabrication through TinyTapeout.",
+      chip: "assets/CG_decimation.jpg",
+      chipLabel: "Chip layout",          // this picture is a layout view, not a decap photo
+      setup: "",
+      poster: "assets/P_decimation.pdf",
+      article: "",
+      image: "",
+      url: "",
+    },
+    {
+      title: "Automated gas-adsorption measurements",
+      date: "Fall 2023",
+      tools: "Python, Arduino, serial instruments",
+      text: "Automation for gas-adsorption experiments on a quartz crystal microbalance in Prof. Joseph Brown's Applied Materials and Nanosystems Lab. I wrote Python libraries that read Alicat mass-flow and pressure controllers over serial and log the data, a script that opens and closes the valves through an Arduino, and a dashboard layout for monitoring a run.",
+      chip: "",
+      setup: "",
+      poster: "assets/P_QCM.pdf",
+      article: "",
+      image: "",
+      url: "https://github.com/andreamurillomtz/QCM",
+    },
+    {
+      title: "Thermal conductivity measurement automation",
+      date: "Spring 2023",
+      tools: "Raspberry Pi, Arduino, Python",
+      text: "Automated a compact heat flow meter, designed by Matthew Nakamura in Prof. Joseph Brown's lab, that measures the thermal conductivity of small bulk samples at a fraction of the cost of commercial instruments. I integrated a Raspberry Pi so the system runs and is accessed remotely instead of from a tethered laptop, and found it needs 20 to 30 minutes to reach steady state before recording. The work fed into a paper at ASME IMECE 2023.",
+      chip: "",
+      setup: "",
+      poster: "",
+      article: "",
+      image: "",                         // put the "thermal" picture here, e.g. "assets/thermal.jpg"
       url: "",
     },
     {

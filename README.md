@@ -11,6 +11,7 @@ Open `index.html` in a browser to preview it.
 | `style.css` | Colours, fonts, spacing | You want to change the look. Colours are variables at the top |
 | `index.html` | Home page skeleton | You want to add or reorder whole sections |
 | `projects.html` | The "All projects" page | Rarely; it fills itself from `content.js` |
+| `gallery.html` | The chip gallery page | Rarely; it fills itself from the projects in `content.js` |
 | `main.js` | Turns `content.js` into both pages | Rarely |
 | `assets/` | Images and PDFs | You add a photo or CV |
 
@@ -18,10 +19,11 @@ Open `index.html` in a browser to preview it.
 
 - **Change text**: edit the words between quotes in `content.js`.
 - **Add a project / job / award**: copy one `{ ... },` block in the matching list in `content.js`, paste it, change the text. Lists display in the order written.
-- **Add a picture to a project card**: put the file in `assets/` and set `image: "assets/file.jpg"` in that project's block.
+- **Add a chip photo, test setup or poster to a project**: put the file in `assets/` (prefixes `CG_` chip, `CT_` test setup, `P_` poster) and write its path in that project's `chip`, `setup` or `poster` field. The chip photo becomes the card picture, a link appears at the bottom of the card, and chip and setup pictures are added to the gallery automatically. Use JPG or PNG, not HEIC.
+- **Move the gallery**: `galleryPlacement` in `content.js` is `"page"` (its own page, `gallery.html`) or `"home"` (a strip on the home page).
 - **Choose the three projects shown first**: reorder the blocks in `projects`; the first three are visible on the home page, the rest scroll sideways, and all appear on `projects.html`.
 - **Change or hide the quote**: edit `quote` in `content.js`; an empty `text` hides it.
-- **Add more chip photos**: fill in `src`, `caption` and `alt` in the `gallery` list. The "Chips and photos" section appears once one entry has a `src`.
+- **Add a gallery photo that belongs to no project**: fill in `src`, `caption` and `alt` in the `gallery` list.
 - **Add your portrait** (shown in the arch at the top): put the image in `assets/` (for example `assets/andrea.jpg`, roughly 4:5 portrait) and set `photo: "assets/andrea.jpg"` in `content.js`.
 - **Add a CV download**: put the PDF in `assets/` and set `resumeFile: "assets/your-file.pdf"`.
 - **Link a project**: fill in its `url: ""` and the title becomes a link.
